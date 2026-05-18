@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'blocs/recipe_bloc.dart';
-import 'repositories/recipe_repository.dart';
-import 'presentation/pages/recipe_page.dart';
+import 'features/recipe/presentation/bloc/recipe_bloc.dart';
+import 'features/recipe/data/repositories/recipe_repository.dart';
+import 'features/recipe/presentation/pages/recipe_page.dart';
 
 void main() {
   final repository = RecipeRepository();

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../models/recipe.dart';
+import '../../data/models/recipe.dart';
 
 class RecipeDetailPage extends StatefulWidget {
   final Recipe? recipe;

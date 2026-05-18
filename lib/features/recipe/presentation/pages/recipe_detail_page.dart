@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../models/recipe.dart';
-import '../../blocs/recipe_bloc.dart';
+import '../../data/models/recipe.dart';
+import '../bloc/recipe_bloc.dart';
 
 class RecipeViewPage extends StatelessWidget {
   final int recipeId;
@@ -49,7 +49,7 @@ class RecipeViewPage extends StatelessWidget {
                 ),
               if (onDelete != null)
                 IconButton(
-                  icon: Icon(Icons.delete_outline, color: primaryColor.withOpacity(0.9)),
+                  icon: Icon(Icons.delete_outline, color: primaryColor.withValues(alpha: 0.9)),
                   onPressed: () async {
                     final confirmed = await showDialog<bool>(
                       context: context,
@@ -59,7 +59,7 @@ class RecipeViewPage extends StatelessWidget {
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(context, false),
-                            child: Text('Cancel', style: TextStyle(color: primaryColor.withOpacity(0.6))),
+                            child: Text('Cancel', style: TextStyle(color: primaryColor.withValues(alpha: 0.6))),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(context, true),
@@ -68,7 +68,7 @@ class RecipeViewPage extends StatelessWidget {
                         ],
                       ),
                     );
-                    if (confirmed == true) {
+                    if (confirmed == true && context.mounted) {
                       onDelete?.call();
                       Navigator.pop(context);
                     }
@@ -93,7 +93,7 @@ class RecipeViewPage extends StatelessWidget {
                         errorBuilder: (context, error, stackTrace) => Container(
                           height: 250,
                           color: Colors.grey[300],
-                          child: Icon(Icons.broken_image, size: 100, color: primaryColor.withOpacity(0.5)),
+                          child: Icon(Icons.broken_image, size: 100, color: primaryColor.withValues(alpha: 0.5)),
                         ),
                       ),
                     ),
@@ -107,9 +107,9 @@ class RecipeViewPage extends StatelessWidget {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Chip(label: Text(recipe.difficulty), backgroundColor: primaryColor.withOpacity(0.1)),
+                          Chip(label: Text(recipe.difficulty), backgroundColor: primaryColor.withValues(alpha: 0.1)),
                           const SizedBox(width: 8),
-                          Chip(label: Text(recipe.cuisine), backgroundColor: primaryColor.withOpacity(0.1)),
+                          Chip(label: Text(recipe.cuisine), backgroundColor: primaryColor.withValues(alpha: 0.1)),
                           const SizedBox(width: 8),
                           Icon(Icons.star, color: primaryColor, size: 20),
                           Text(' ${recipe.rating} (${recipe.reviewCount})', style: TextStyle(color: primaryColor)),
@@ -117,7 +117,7 @@ class RecipeViewPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 24),
                       Text('Ingredients', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: primaryColor, fontWeight: FontWeight.bold)),
-                      Divider(color: primaryColor.withOpacity(0.3)),
+                      Divider(color: primaryColor.withValues(alpha: 0.3)),
                       ...recipe.ingredients.map((item) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4.0),
                         child: Row(
@@ -130,7 +130,7 @@ class RecipeViewPage extends StatelessWidget {
                       )),
                       const SizedBox(height: 24),
                       Text('Instructions', style: Theme.of(context).textTheme.titleLarge?.copyWith(color: primaryColor, fontWeight: FontWeight.bold)),
-                      Divider(color: primaryColor.withOpacity(0.3)),
+                      Divider(color: primaryColor.withValues(alpha: 0.3)),
                       ...recipe.instructions.asMap().entries.map((entry) => Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4.0),
                         child: Row(

@@ -1,33 +1,11 @@
 import 'package:bloc/bloc.dart';
-import '../models/recipe.dart';
-import '../repositories/recipe_repository.dart';
+import '../../data/models/recipe.dart';
+import '../../data/repositories/recipe_repository.dart';
+import 'recipe_event.dart';
+import 'recipe_state.dart';
 
-abstract class RecipeEvent {}
-class RecipeRequested extends RecipeEvent {}
-class RecipeAdded extends RecipeEvent {
-  final Recipe recipe;
-  RecipeAdded(this.recipe);
-}
-class RecipeUpdated extends RecipeEvent {
-  final Recipe recipe;
-  RecipeUpdated(this.recipe);
-}
-class RecipeDeleted extends RecipeEvent {
-  final int id;
-  RecipeDeleted(this.id);
-}
-
-abstract class RecipeState {}
-class RecipeInitial extends RecipeState {}
-class RecipeLoading extends RecipeState {}
-class RecipeLoaded extends RecipeState {
-  final List<Recipe> recipes;
-  RecipeLoaded(this.recipes);
-}
-class RecipeError extends RecipeState {
-  final String message;
-  RecipeError(this.message);
-}
+export 'recipe_event.dart';
+export 'recipe_state.dart';
 
 class RecipeBloc extends Bloc<RecipeEvent, RecipeState> {
   final RecipeRepository _repository;

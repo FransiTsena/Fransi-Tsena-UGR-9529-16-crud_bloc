@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../blocs/recipe_bloc.dart';
+import '../bloc/recipe_bloc.dart';
 import '../widgets/recipe_card.dart';
 import 'recipe_create_page.dart';
 import 'recipe_detail_page.dart';
