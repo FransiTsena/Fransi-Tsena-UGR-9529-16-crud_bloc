@@ -1,3 +1,7 @@
+# Student INFO
+- Name: Fransi Tsena
+- ID: UGR/9529/16
+
 # Recipe CRUD with BLoC
 A Flutter crud application using the BLoC to manage recipe.
 
